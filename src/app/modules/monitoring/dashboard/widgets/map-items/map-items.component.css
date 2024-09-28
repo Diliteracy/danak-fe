@@ -1,0 +1,17 @@
+#items-map {
+  aspect-ratio: 16 / 9;
+  height: 500px;
+  width: 100% !important;
+  z-index: 1;
+}
+
+.leaflet-container:fullscreen {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.leaflet-fullscreen-on {
+  width: 100% !important;
+  height: 100% !important;
+  background: white;
+}

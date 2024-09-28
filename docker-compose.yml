@@ -1,0 +1,15 @@
+version: '3.7'
+
+services:
+  modern_frontend:
+    container_name: modern_frontend
+    build: ./
+    volumes:
+      - './:/app'
+      - '/app/node_modules'
+    ports:
+      - "4201:4201"  # Change this line to map port 4201 on the host to port 4200 in the container
+    stdin_open: true
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    command: npm start -- --host 0.0.0.0 --port 4201 --disable-host-check  # Bind to all network interfaces and disable host check

@@ -1,0 +1,106 @@
+<div class="card mb-5 mb-xl-10">
+  <div
+    class="card-header border-0 cursor-pointer"
+    role="button"
+    data-bs-toggle="collapse"
+    data-bs-target="#kt_account_profile_details"
+    aria-expanded="true"
+    aria-controls="kt_account_profile_details"
+  >
+    <div class="card-title m-0">
+      <h3 *ngIf="!centerId" class="fw-bolder m-0">فرم ثبت مرکز</h3>
+      <h3 *ngIf="centerId" class="fw-bolder m-0">فرم ویرایش مرکز</h3>
+    </div>
+  </div>
+  <div class="card-body border-top p-9">
+    <div id="kt_account_profile_details" class="collapse show">
+      <form novalidate="" class="form" (ngSubmit)="saveSettings(centerForm)" #centerForm="ngForm">
+        <div class="card-body border-top p-9">
+          <div class="row mb-6">
+            <div class="col-lg-8">
+              <div
+                class="image-input image-input-outline"
+                data-kt-image-input="true"
+                [style.background-image]="'url(./assets/media/avatars/blank.png'"
+              >
+                <div
+                  class="image-input-wrapper w-125px h-125px"
+                  [style.background-image]="
+                  'url(./assets/media/avatars/center.png'
+                "
+                ></div>
+              </div>
+            </div>
+          </div>
+          <div class="row mb-6">
+            <label class="col-lg-4 col-form-label required fw-bold fs-6">نام مرکز</label>
+            <div class="col-lg-8 fv-row">
+              <input [(ngModel)]="centerName"
+                     required
+                     type="text"
+                     class="form-control form-control-lg form-control-solid"
+                     placeholder="نام مرکز"
+                     name="company"
+              />
+              <div class="fv-plugins-message-container" *ngIf="!centerName && submitPressed">
+                <div class="fv-help-block" style="color: red">نیاز است که نام مرکز وارد شود.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-6">
+            <label class="col-lg-4 col-form-label fw-bold fs-6">
+              <span class="required">نوع مرکز</span>
+            </label>
+            <div class="col-lg-8 fv-row">
+              <select required [(ngModel)]="centerType" class="form-select form-select-solid form-select-lg fw-bold">
+                <!-- Default option with empty value to be selected by default -->
+                <option value=''>نوع مرکز را انتخاب کنید...</option>
+                <option value="SCHOOL">مدرسه</option>
+                <option value="HOME">خانه</option>
+                <option value="LIBRARY">کتابخانه</option>
+                <option value="MOSQUE">مسجد</option>
+                <option value="CHARITY">مرکز خیریه</option>
+                <option value="OTHER">سایر</option>
+              </select>
+              <!-- Error message displayed when validation fails -->
+              <div class="fv-plugins-message-container" *ngIf="(!centerType || centerType==='') && submitPressed">
+                <div class="fv-help-block" style="color: red">نیاز است که یک نوع مرکز انتخاب شود.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-6">
+            <label class="col-lg-4 col-form-label fw-bold fs-6"><span class="required">مکان مرکز</span></label>
+            <div class="col-lg-8 fv-row">
+              <div class="form-group">
+                <input type="text" id="placeSearch" class="form-control form-control-lg form-control-solid"
+                       placeholder="اسم روستا یا شهر را جست و جو کنید..." [value]="(city && country) ? city + ' ' + country : city || country"/>
+                <div class="form-text">
+                  مکان مرکز را روی نقشه انتخاب کنید یا اسم محل را تایپ کنید و آن را پیدا کنید
+                </div>
+              </div>
+              <div id="map"></div>
+              <div class="fv-plugins-message-container" *ngIf="submitPressed && !(this.latitude && this.longitude)">
+                <div class="fv-help-block" style="color: red">نیاز است که یک موقعیت مکانی انتخاب شود.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer d-flex justify-content-end py-6 px-9">
+          <button type="submit" class="btn btn-primary" [disabled]="isLoading">
+            <ng-container *ngIf="!isLoading">ذخیره مرکز</ng-container>
+            <ng-container *ngIf="isLoading">
+            <span class="indicator-progress" [style.display]="'block'">
+              {{ " " }}لطفا منتظر بمانید...
+              <span
+                class="spinner-border spinner-border-sm align-middle ms-2"
+              ></span>
+            </span>
+            </ng-container>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

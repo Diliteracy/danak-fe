@@ -1,0 +1,563 @@
+<!-- begin::Header -->
+<div class="card-header border-0 pt-5">
+  <h3 class="card-title align-items-start flex-column">
+    <span class="card-label fw-bolder fs-3 mb-1">لیست کاربران</span>
+    <span class="text-muted mt-1 fw-bold fs-7">از بین {{ totalElements }}  کاربر </span>
+  </h3>
+  <div
+    class="card-toolbar"
+    data-bs-toggle="tooltip"
+    data-bs-placement="top"
+    data-bs-trigger="hover"
+    title="Click to add a user"
+  >
+    <mat-paginator [length]="totalElements"
+                   [pageIndex]="currentPage"
+                   [pageSize]="pageSize"
+                   [pageSizeOptions]="[5, 10, 25, 100]"
+                   (page)="onPageChange($event)">
+    </mat-paginator>
+  </div>
+  <div class="card-toolbar">
+    <div class="d-flex mb-10">
+      <form data-kt-search-element="form" class="w-100 position-relative mb-5 mb-lg-0" autocomplete="off">
+        <!--begin::Hidden input(Added to disable form autocomplete)-->
+        <input type="hidden">
+        <!--end::Hidden input-->
+        <!--begin::Icon-->
+        <span [inlineSVG]="'./assets/media/icons/duotune/general/gen021.svg'"
+              class="svg-icon svg-icon-2 svg-icon-lg-3 svg-icon-gray-800 position-absolute top-50 translate-middle-y ms-5"></span>
+        <!--end::Icon-->
+        <!--begin::Input-->
+        <input type="text" class="search-input form-control form-control-solid ps-13" name="search"
+               [ngModel]="searchText | async" (ngModelChange)="updateSearchText($event)" placeholder="جست و جو..."
+               data-kt-search-element="input">
+        <!--end::Input-->
+        <ng-container *ngIf="!searchLoadCompleted">
+          <!--begin::Spinner-->
+          <span class="position-absolute top-50 end-0 translate-middle-y lh-0 me-5" data-kt-search-element="spinner">
+        <span class="spinner-border h-15px w-15px align-middle text-gray-500"></span>
+      </span>
+          <!--end::Spinner-->
+        </ng-container>
+
+        <ng-container *ngIf="searchLoadCompleted">
+          <ng-container *ngIf="searchText | async">
+            <!--begin::Reset-->
+            <span (click)="resetSearchText()"
+                  class="btn btn-flush btn-active-color-primary position-absolute top-50 end-0 translate-middle-y lh-0 me-4"
+                  data-kt-search-element="clear">
+          <span [inlineSVG]="'./assets/media/icons/duotune/arrows/arr061.svg'"
+                class="svg-icon svg-icon-2 svg-icon-lg-1 me-0"></span>
+        </span>
+            <!--end::Reset-->
+          </ng-container>
+        </ng-container>
+      </form>
+      <div class="flex-shrink-0 ms-2">
+        <!--begin::Menu toggle-->
+        <button type="button" class="btn btn-icon btn-bg-light btn-active-icon-primary btn-color-gray-500"
+                data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+          <span [inlineSVG]="'./assets/media/icons/duotune/general/gen031.svg'" class="svg-icon-2"></span>
+        </button>
+        <!--end::Menu toggle-->
+        <app-user-filter-dropdown-menu
+          [centers]="centers"
+          [tablets]="tablets"
+        ></app-user-filter-dropdown-menu>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- end::Header -->
+<!-- begin::Body -->
+<div class="card-body py-3">
+  <div class="tab-content">
+    <!-- begin::Tap pane -->
+    <div
+      class="tab-pane fade"
+      [ngClass]="activeClass('kt_table_widget_6_tab_1')"
+      id="kt_table_widget_6_tab_1"
+    >
+      <!-- begin::Table container -->
+      <div class="table-responsive">
+        <!-- begin::Table -->
+        <table class="table align-middle gs-0 gy-3">
+          <!-- begin::Table head -->
+          <thead>
+          <tr>
+            <th class="p-0 w-50px"></th>
+            <th class="p-0 min-w-150px"></th>
+            <th class="p-0 min-w-140px"></th>
+            <th class="p-0 min-w-120px"></th>
+          </tr>
+          </thead>
+          <!-- end::Table head -->
+          <!-- begin::Table body -->
+          <tbody>
+          <tr *ngFor="let user of userList">
+            <td>
+              <div class="symbol symbol-50px me-2">
+                  <span class="symbol-label">
+                    <img
+                      ngSrc="../../../../../../assets/media/svg/avatars/user.png"
+                      class="h-75 align-self-end"
+                      alt=""
+                      height="40" width="40" />
+                  </span>
+              </div>
+            </td>
+            <td>
+              <a href="#" routerLink="/monitoring/user/details/overview" [queryParams]="{id: user.id }"
+                 routerLinkActive="active"
+                 class="text-gray-900 fw-bolder text-hover-primary mb-1 fs-6">
+                {{ user.firstName }} {{ user.lastName }}
+              </a>
+              <span class="text-muted fw-bold d-block">
+                  <ng-container *ngIf="user.tablet.identifier; else noIdentifier">
+                    {{ user.tablet.identifier }}
+                  </ng-container>
+                  <ng-template #noIdentifier>
+                    {{ user.tablet.name }}
+                  </ng-template>
+              </span
+              >
+            </td>
+            <td>
+              <ng-container *ngIf="user.tablet.center; else noCenter">
+                <span class="text-muted fw-bold d-block fs-7">
+                  {{ user.tablet.center.city }}
+                  - {{ user.tablet.center.country }}
+                </span>
+                <span class="text-gray-900 fw-bolder d-block fs-5">
+                  <a routerLink="/monitoring/center/details/overview"
+                     [queryParams]="{ id: user.tablet.center.id }"
+                     class="text-gray-800 text-hover-primary fw-bolder"
+                     routerLinkActive="active">
+                    {{ user.tablet.center.name }}
+                  </a></span>
+              </ng-container>
+              <ng-template #noCenter>
+                <span class="badge badge-light-warning" style="margin-bottom: 5px">مرکز تخصیص داده نشده</span>
+              </ng-template>
+              <span *ngIf="user.recoveryPhrase" class="badge badge-light-info" style="margin-bottom: 5px">دارای عبارت بازیابی</span>
+              <span *ngIf="user.archived" class="badge badge-danger" style="margin-bottom: 5px">کاربر آرشیو شده</span>
+            </td>
+            <td class="text-end">
+              <app-time-ago [createTimeStamp]="user.createTimeStamp"></app-time-ago>
+            </td>
+            <td class="text-end">
+              <div class="d-flex justify-content-end flex-shrink-0">
+                <button class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm"
+                        (click)="openUserRecoveryPhraseModal(user.id)">
+                  <img ngSrc="./assets/media/misc/restore.png" class="svg-icon svg-icon-3" alt="Icon" height="20"
+                       width="20">
+                </button>
+                <button *ngIf="!user.archived" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm"
+                        (click)="openUserArchiveModal(user.id)">
+                  <img ngSrc="./assets/media/misc/bin.png" class="svg-icon svg-icon-3" alt="Icon" height="20"
+                       width="20">
+                </button>
+                <button *ngIf="user.archived" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm"
+                        (click)="openUserRestoreModal(user.id)">
+                  <img ngSrc="./assets/media/misc/bin-reuse.png" class="svg-icon svg-icon-3" alt="Icon" height="20"
+                       width="20">
+                </button>
+              </div>
+            </td>
+          </tr>
+          </tbody>
+          <!-- end::Table body -->
+        </table>
+      </div>
+      <!-- end::Table -->
+    </div>
+    <!-- end::Tap pane -->
+    <!-- begin::Tap pane -->
+    <div
+      class="tab-pane fade"
+      [ngClass]="activeClass('kt_table_widget_6_tab_2')"
+      id="kt_table_widget_6_tab_2"
+    >
+      <!-- begin::Table container -->
+      <div class="table-responsive">
+        <!-- begin::Table -->
+        <table class="table align-middle gs-0 gy-3">
+          <!-- begin::Table head -->
+          <thead>
+          <tr>
+            <th class="p-0 w-50px"></th>
+            <th class="p-0 min-w-150px"></th>
+            <th class="p-0 min-w-140px"></th>
+            <th class="p-0 min-w-120px"></th>
+          </tr>
+          </thead>
+          <!-- end::Table head -->
+          <!-- begin::Table body -->
+          <tbody>
+          <tr>
+            <td>
+              <div class="symbol symbol-50px me-2">
+                  <span class="symbol-label">
+                    <img
+                      src="../../../../../../assets/media/svg/avatars/018-girl-9.svg"
+                      class="h-75 align-self-end"
+                      alt=""
+                    />
+                  </span>
+              </div>
+            </td>
+            <td>
+              <a
+                href="#"
+                class="text-gray-900 fw-bolder text-hover-primary mb-1 fs-6"
+              >
+                Jessie Clarcson
+              </a>
+              <span class="text-muted fw-bold d-block">HTML, CSS Coding</span>
+            </td>
+            <td>
+              <span class="text-muted fw-bold d-block fs-7">Paid</span>
+              <span class="text-gray-900 fw-bolder d-block fs-5">$1,200,000</span>
+            </td>
+            <td class="text-end">
+              <span class="text-warning fs-7 fw-bolder">+52%</span>
+            </td>
+            <td class="text-end">
+              <a
+                href="#"
+                class="
+                    btn btn-sm btn-icon btn-bg-light btn-active-color-primary
+                  "
+              >
+                  <span
+                    [inlineSVG]="
+                      './assets/media/icons/duotune/arrows/arr064.svg'
+                    "
+                    class="svg-icon svg-icon-2"
+                  ></span>
+              </a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="symbol symbol-50px me-2">
+                  <span class="symbol-label">
+                    <img
+                      src="../../../../../../assets/media/svg/avatars/014-girl-7.svg"
+                      class="h-75 align-self-end"
+                      alt=""
+                    />
+                  </span>
+              </div>
+            </td>
+            <td>
+              <a
+                href="#"
+                class="text-gray-900 fw-bolder text-hover-primary mb-1 fs-6"
+              >
+                Natali Trump
+              </a>
+              <span class="text-muted fw-bold d-block">UI/UX Designer</span>
+            </td>
+            <td>
+              <span class="text-muted fw-bold d-block fs-7">Paid</span>
+              <span class="text-gray-900 fw-bolder d-block fs-5">$3,400,000</span>
+            </td>
+            <td class="text-end">
+              <span class="text-success fs-7 fw-bolder">-34%</span>
+            </td>
+            <td class="text-end">
+              <a
+                href="#"
+                class="
+                    btn btn-sm btn-icon btn-bg-light btn-active-color-primary
+                  "
+              >
+                  <span
+                    [inlineSVG]="
+                      './assets/media/icons/duotune/arrows/arr064.svg'
+                    "
+                    class="svg-icon svg-icon-2"
+                  ></span>
+              </a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="symbol symbol-50px me-2">
+                  <span class="symbol-label">
+                    <img
+                      src="../../../../../../assets/media/svg/avatars/001-boy.svg"
+                      class="h-75 align-self-end"
+                      alt=""
+                    />
+                  </span>
+              </div>
+            </td>
+            <td>
+              <a
+                href="#"
+                class="text-gray-900 fw-bolder text-hover-primary mb-1 fs-6"
+              >
+                Brad Simmons
+              </a>
+              <span class="text-muted fw-bold d-block"
+              >Successful Fellas</span
+              >
+            </td>
+            <td>
+              <span class="text-muted fw-bold d-block fs-7">Paid</span>
+              <span class="text-gray-900 fw-bolder d-block fs-5">$200,500</span>
+            </td>
+            <td class="text-end">
+              <span class="text-primary fs-7 fw-bolder">+28%</span>
+            </td>
+            <td class="text-end">
+              <a
+                href="#"
+                class="
+                    btn btn-sm btn-icon btn-bg-light btn-active-color-primary
+                  "
+              >
+                  <span
+                    [inlineSVG]="
+                      './assets/media/icons/duotune/arrows/arr064.svg'
+                    "
+                    class="svg-icon svg-icon-2"
+                  ></span>
+              </a>
+            </td>
+          </tr>
+          </tbody>
+          <!-- end::Table body -->
+        </table>
+      </div>
+      <!-- end::Table -->
+    </div>
+    <!-- end::Tap pane -->
+    <!-- begin::Tap pane -->
+    <div
+      class="tab-pane fade"
+      [ngClass]="activeClass('kt_table_widget_6_tab_3')"
+      id="kt_table_widget_6_tab_3"
+    >
+      <!-- begin::Table container -->
+      <div class="table-responsive">
+        <!-- begin::Table -->
+        <table class="table align-middle gs-0 gy-3">
+          <!-- begin::Table head -->
+          <thead>
+          <tr>
+            <th class="p-0 w-50px"></th>
+            <th class="p-0 min-w-150px"></th>
+            <th class="p-0 min-w-140px"></th>
+            <th class="p-0 min-w-120px"></th>
+          </tr>
+          </thead>
+          <!-- end::Table head -->
+          <!-- begin::Table body -->
+          <tbody>
+          <tr>
+            <td>
+              <div class="symbol symbol-50px me-2">
+                  <span class="symbol-label">
+                    <img
+                      src="../../../../../../assets/media/svg/avatars/047-girl-25.svg"
+                      class="h-75 align-self-end"
+                      alt=""
+                    />
+                  </span>
+              </div>
+            </td>
+            <td>
+              <a
+                href="#"
+                class="text-gray-900 fw-bolder text-hover-primary mb-1 fs-6"
+              >
+                Jessie Clarcson
+              </a>
+              <span class="text-muted fw-bold d-block">HTML, CSS Coding</span>
+            </td>
+            <td>
+              <span class="text-muted fw-bold d-block fs-7">Paid</span>
+              <span class="text-gray-900 fw-bolder d-block fs-5">$1,200,000</span>
+            </td>
+            <td class="text-end">
+              <span class="text-danger fs-7 fw-bolder">+52%</span>
+            </td>
+            <td class="text-end">
+              <a
+                href="#"
+                class="
+                    btn btn-sm btn-icon btn-bg-light btn-active-color-primary
+                  "
+              >
+                  <span
+                    [inlineSVG]="
+                      './assets/media/icons/duotune/arrows/arr064.svg'
+                    "
+                    class="svg-icon svg-icon-2"
+                  ></span>
+              </a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="symbol symbol-50px me-2">
+                  <span class="symbol-label">
+                    <img
+                      src="../../../../../../assets/media/svg/avatars/014-girl-7.svg"
+                      class="h-75 align-self-end"
+                      alt=""
+                    />
+                  </span>
+              </div>
+            </td>
+            <td>
+              <a
+                href="#"
+                class="text-gray-900 fw-bolder text-hover-primary mb-1 fs-6"
+              >
+                Natali Trump
+              </a>
+              <span class="text-muted fw-bold d-block">UI/UX Designer</span>
+            </td>
+            <td>
+              <span class="text-muted fw-bold d-block fs-7">Paid</span>
+              <span class="text-gray-900 fw-bolder d-block fs-5">$3,400,000</span>
+            </td>
+            <td class="text-end">
+              <span class="text-success fs-7 fw-bolder">-34%</span>
+            </td>
+            <td class="text-end">
+              <a
+                href="#"
+                class="
+                    btn btn-sm btn-icon btn-bg-light btn-active-color-primary
+                  "
+              >
+                  <span
+                    [inlineSVG]="
+                      './assets/media/icons/duotune/arrows/arr064.svg'
+                    "
+                    class="svg-icon svg-icon-2"
+                  ></span>
+              </a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="symbol symbol-50px me-2">
+                  <span class="symbol-label">
+                    <img
+                      src="../../../../../../assets/media/svg/avatars/043-boy-18.svg"
+                      class="h-75 align-self-end"
+                      alt=""
+                    />
+                  </span>
+              </div>
+            </td>
+            <td>
+              <a
+                href="#"
+                class="text-gray-900 fw-bolder text-hover-primary mb-1 fs-6"
+              >
+                Kevin Leonard
+              </a>
+              <span class="text-muted fw-bold d-block">Art Director</span>
+            </td>
+            <td>
+              <span class="text-muted fw-bold d-block fs-7">Paid</span>
+              <span class="text-gray-900 fw-bolder d-block fs-5"
+              >$35,600,000</span
+              >
+            </td>
+            <td class="text-end">
+              <span class="text-info fs-7 fw-bolder">+230%</span>
+            </td>
+            <td class="text-end">
+              <a
+                href="#"
+                class="
+                    btn btn-sm btn-icon btn-bg-light btn-active-color-primary
+                  "
+              >
+                  <span
+                    [inlineSVG]="
+                      './assets/media/icons/duotune/arrows/arr064.svg'
+                    "
+                    class="svg-icon svg-icon-2"
+                  ></span>
+              </a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="symbol symbol-50px me-2">
+                  <span class="symbol-label">
+                    <img
+                      src="../../../../../../assets/media/svg/avatars/001-boy.svg"
+                      class="h-75 align-self-end"
+                      alt=""
+                    />
+                  </span>
+              </div>
+            </td>
+            <td>
+              <a
+                href="#"
+                class="text-gray-900 fw-bolder text-hover-primary mb-1 fs-6"
+              >
+                Brad Simmons
+              </a>
+              <span class="text-muted fw-bold d-block"
+              >Successful Fellas</span
+              >
+            </td>
+            <td>
+              <span class="text-muted fw-bold d-block fs-7">Paid</span>
+              <span class="text-gray-900 fw-bolder d-block fs-5">$200,500</span>
+            </td>
+            <td class="text-end">
+              <span class="text-primary fs-7 fw-bolder">+28%</span>
+            </td>
+            <td class="text-end">
+              <a
+                href="#"
+                class="
+                    btn btn-sm btn-icon btn-bg-light btn-active-color-primary
+                  "
+              >
+                  <span
+                    [inlineSVG]="
+                      './assets/media/icons/duotune/arrows/arr064.svg'
+                    "
+                    class="svg-icon svg-icon-2"
+                  ></span>
+              </a>
+            </td>
+          </tr>
+          </tbody>
+          <!-- end::Table body -->
+        </table>
+      </div>
+      <!-- end::Table -->
+    </div>
+    <!-- end::Tap pane -->
+  </div>
+</div>
+<!-- end::Body -->
+<app-archive-user-modal
+  [isVisible]="archiveModalVisible"
+  [restoreMode]="restoreMode"
+  (close)="archiveModalVisible = false"
+  (confirm)="handleArchiveUserConfirm()"
+  (confirmRestore)="handleRestoreUserConfirm()">
+</app-archive-user-modal>
+<app-recovery-phrase-user-modal
+  [inputString]="currentRecoveryPhrase"
+  [isVisible]="recoveryModalVisible"
+  (close)="recoveryModalVisible = false"
+  (confirm)="handleRecoveryUserConfirm($event)">
+</app-recovery-phrase-user-modal>

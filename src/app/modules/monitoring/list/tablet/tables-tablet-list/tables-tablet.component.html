@@ -1,0 +1,117 @@
+<!-- begin::Header -->
+
+<div class="card-header border-0 pt-5">
+  <h3 class="card-title align-items-start flex-column">
+    <span class="card-label fw-bolder fs-3 mb-1">لیست تبلت ها</span>
+    <span class="text-muted mt-1 fw-bold fs-7"> از بین {{ totalElements }} تبلت </span>
+  </h3>
+  <mat-paginator [length]="totalElements"
+                 [pageIndex]="0"
+                 [pageSize]="pageSize"
+                 [pageSizeOptions]="[5, 10, 25, 100]"
+                 (page)="onPageChange($event)">
+  </mat-paginator>
+</div>
+<!-- end::Header -->
+<!-- begin::Body -->
+<div class="card-body py-3">
+  <!-- begin::Table container -->
+  <div class="table-responsive">
+    <!-- begin::Table -->
+    <table class="table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4">
+      <!-- begin::Table head -->
+      <thead>
+      <tr class="fw-bolder text-muted">
+        <th class="w-25px">
+          <div
+            class="
+                form-check form-check-sm form-check-custom form-check-solid
+              "
+          >
+          </div>
+        </th>
+        <th class="min-w-150px">شناسه</th>
+        <th class="min-w-140px">مرکز</th>
+        <th class="min-w-120px">تعداد کاربر</th>
+        <th class="min-w-100px text-end">عملیات</th>
+      </tr>
+      </thead>
+      <!-- end::Table head -->
+      <!-- begin::Table body -->
+      <tbody>
+      <tr *ngFor="let tablet of tabletList">
+        <td>
+          <div class="form-check form-check-sm form-check-custom form-check-solid"></div>
+        </td>
+        <td>
+          <div class="d-flex align-items-center">
+            <div class="symbol symbol-45px me-5">
+              <img src="../../../../../assets/media/products/tablet.png" alt=""/>
+            </div>
+            <div class="d-flex justify-content-start flex-column">
+              <a href="#" routerLink="/monitoring/tablet/details/overview"
+                 [queryParams]="{id: tablet.id}"
+                 routerLinkActive="active" class="text-gray-900 fw-bolder text-hover-primary fs-6">{{ tablet.name }}</a>
+              <ng-container *ngIf="tablet.identifier; else noIdentifier">
+                <span class="text-muted fw-bold text-muted d-block fs-7">{{ tablet.identifier }}</span>
+              </ng-container>
+              <ng-template #noIdentifier>
+                <span class="text-muted fw-bold text-muted d-block fs-7">بدون شناسه داخلی</span>
+              </ng-template>
+            </div>
+          </div>
+        </td>
+        <td>
+          <ng-container *ngIf="tablet.center; else noCenter">
+            <a href="#" routerLink="/monitoring/center/details/overview"
+               [queryParams]="{ id: tablet.center.id }"
+               routerLinkActive="active"
+               class="text-gray-900 fw-bolder text-hover-primary d-block fs-6">{{ tablet.center.name }}</a>
+            <span class="text-muted fw-bold text-muted d-block fs-7">
+        {{ tablet.center.city }} - {{ tablet.center.country }}</span>
+          </ng-container>
+          <ng-template #noCenter>
+            <span class="badge badge-light-warning">مرکز تخصیص داده نشده</span>
+          </ng-template>
+        </td>
+        <td class="text-center">
+          <span class="badge badge-light-success">{{ tablet.numberOfUsers }}</span>
+        </td>
+        <td>
+          <div class="d-flex justify-content-end flex-shrink-0">
+            <button class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm"
+                    (click)="openTabletAssignCenterModal(tablet.id,tablet?.center?.id)">
+              <img ngSrc="../../../../../assets/media/misc/assign-tablet.png"
+                   class="svg-icon svg-icon-3" alt="Icon" height="20" width="20">
+            </button>
+            <button class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm"
+                    (click)="openTabletAssignIdentifierModal(tablet.id,tablet.identifier)">
+              <img ngSrc="../../../../../assets/media/misc/assign-number.png" class="svg-icon svg-icon-3"
+                   alt="Icon" height="30" width="30">
+            </button>
+          </div>
+        </td>
+      </tr>
+      </tbody>
+      <!-- end::Table body -->
+    </table>
+    <!-- end::Table -->
+  </div>
+  <!-- end::Table container -->
+</div>
+<!-- begin::Body -->
+<app-tablet-assign-center-modal
+  [tabletId]="currentTabletId"
+  [isVisible]="isCenterModalVisible"
+  [selectedOption]="currentCenter"
+  [options]="centerList"
+  (close)="isCenterModalVisible = false"
+  (confirm)="handleAssignCenterConfirm($event)">
+</app-tablet-assign-center-modal>
+<app-tablet-assign-identifier-modal
+  [tabletId]="currentTabletId"
+  [inputString]="currentIdentifier"
+  [isVisible]="isIdentifierModalVisible"
+  (close)="isIdentifierModalVisible = false"
+  (confirm)="handleAssignIdentifierConfirm($event)">
+</app-tablet-assign-identifier-modal>

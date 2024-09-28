@@ -1,0 +1,43 @@
+<div class="modal-backdrop" *ngIf="isVisible">
+  <div class="modal-container">
+    <div class="row mb-4">
+      <label class="col-lg-4 col-form-label fw-bold fs-6">
+        <span class="required">تخصیص مرکز</span>
+      </label>
+      <div class="col-lg-8 fv-row">
+        <ng-select
+          [items]="options"
+          bindLabel="displayName"
+          bindValue="id"
+          placeholder="مرکز را انتخاب کنید..."
+          class="form-select form-select-solid form-select-lg fw-bold"
+          [(ngModel)]="selectedOption"
+          [disabled]="clearOption">
+          <ng-template ng-label-tmp let-item="item">
+            {{ item.name }} - {{ item.city }}
+          </ng-template>
+        </ng-select>
+        <!-- Error message displayed when validation fails -->
+        <div class="fv-plugins-message-container"  *ngIf="!selectedOption && submitPressed">
+          <div class="fv-help-block" style="color: red">نیاز است که یک مرکز انتخاب شود.</div>
+        </div>
+      </div>
+      <div class="col-lg-8 fv-row">
+        <label class="col-lg-4 col-form-label fw-bold fs-6">پاک کردن مرکز تعریف شده</label>
+        <div class="col-lg-8 d-flex align-items-center">
+          <div class="form-check form-check-solid form-switch fv-row">
+            <input
+              required [(ngModel)]="clearOption"
+              class="form-check-input w-45px h-30px"
+              type="checkbox"/><label class="form-check-label"></label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="closeModal()">لغو</button>
+      <button type="button" class="btn btn-primary" (click)="onOk()">تایید</button>
+    </div>
+  </div>
+</div>

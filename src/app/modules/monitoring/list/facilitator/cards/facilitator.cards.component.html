@@ -1,0 +1,27 @@
+<div class="d-flex flex-wrap flex-stack mb-6" xmlns="http://www.w3.org/1999/html">
+  <h3 class="fw-bolder my-4" style="margin-right: 1.5rem">
+    مدیران مراکز
+    <br/>
+    <span class="text-muted mt-1 fw-bold fs-7"> از بین {{ totalElements }} مدیر </span>
+  </h3>
+  <mat-paginator [length]="totalElements"
+                 [pageIndex]="0"
+                 [pageSize]="pageSize"
+                 [pageSizeOptions]="[5, 10, 25, 100]"
+                 (page)="onPageChange($event)">
+  </mat-paginator>
+</div>
+
+<div class="row g-6 g-xl-9">
+  <div class="col-md-6 col-xxl-4" *ngFor="let facilitator of facilitatorList">
+    <app-facilitator-card
+      avatar="./assets/media/avatars/facilitator.png"
+      [name]="facilitator.name.concat(' ').concat(facilitator.familyName)"
+      [job]="facilitator.email"
+      [address]="facilitator.city"
+      [province]="facilitator.country"
+      [totalCenters]="facilitator.numberOfCenters"
+      [id]="facilitator.id"
+    ></app-facilitator-card>
+  </div>
+</div>

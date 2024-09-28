@@ -1,0 +1,42 @@
+<a
+  routerLinkActive="active"
+  routerLink="/monitoring/center/details/overview"
+  [queryParams]="{id:id}"
+  class="card border border-2 border-gray-300 border-hover"
+>
+  <div class="card-header border-0 pt-9">
+    <div class="card-title m-0">
+      <div class="symbol symbol-50px w-50px bg-light">
+        <img [src]="icon" alt="card2" class="p-3" />
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card-body p-9">
+    <div class="fs-3 fw-bolder text-gray-900">{{ title }}</div>
+
+    <p class="text-gray-500 fw-bold fs-5 mt-1 mb-7">{{ description }}</p>
+
+    <div class="d-flex flex-wrap mb-5">
+      <div class="border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 me-7 mb-3 ">
+        <div class="fs-6 text-gray-800 fw-bolder">{{ date }}</div>
+        <div class="fw-bold text-gray-500">تاریخ ایجاد مرکز</div>
+      </div>
+
+      <div class="border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 mb-3">
+        <div class="fs-6 text-gray-800 fw-bolder">{{ budget }}</div>
+        <div class="fw-bold text-gray-500">تعداد تبلت های مرکز</div>
+      </div>
+
+      <a routerLink="/monitoring/edit-center"
+         [queryParams]="{id:id}"
+         routerLinkActive="active" class="btn btn-sm btn-light cursor-pointer">
+        <span [inlineSVG]="'./assets/media/icons/duotune/art/art005.svg'" class="svg-icon svg-icon-3"></span>
+         ویرایش مشخصات مرکز
+      </a>
+    </div>
+
+    <app-center-user-list [users]="mappedUsers"></app-center-user-list>
+  </div>
+</a>

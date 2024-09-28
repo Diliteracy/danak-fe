@@ -1,0 +1,35 @@
+<div class="modal-backdrop" *ngIf="isVisible">
+  <div class="modal-container">
+    <div class="row mb-4">
+      <label class="col-lg-4 col-form-label required fw-bold fs-6">عبارت بازیابی</label>
+      <div class="col-lg-8 fv-row">
+        <input
+          required
+          [(ngModel)]="inputString"
+          type="text"
+          class="form-control form-control-lg form-control-solid"
+          placeholder="عبارت بازیابی"
+          [disabled]="clearOption"
+        />
+        <div class="fv-plugins-message-container" *ngIf="(!inputString || inputString=='') && submitPressed">
+          <div class="fv-help-block" style="color: red">نیاز است که عبارت بازیابی وارد شود.</div>
+        </div>
+      </div>
+      <div class="col-lg-8 fv-row">
+        <label class="col-lg-4 col-form-label fw-bold fs-6">پاک کردن عبارت بازیابی تعریف شده</label>
+        <div class="col-lg-8 d-flex align-items-center">
+          <div class="form-check form-check-solid form-switch fv-row">
+            <input
+              required [(ngModel)]="clearOption"
+              class="form-check-input w-45px h-30px"
+              type="checkbox"/><label class="form-check-label"></label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="closeModal()">لغو</button>
+      <button type="button" class="btn btn-primary" (click)="onOk()">تایید</button>
+    </div>
+  </div>
+</div>

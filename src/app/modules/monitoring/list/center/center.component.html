@@ -1,0 +1,36 @@
+<div *ngIf="(isLoadingSubject | async); else loadedContent">
+  <!-- Loading Spinner -->
+  <div class="spinner-border" role="status">
+    <span class="sr-only"></span>
+  </div>
+</div>
+
+<ng-template #loadedContent>
+  <div class="d-flex flex-wrap flex-stack mb-6">
+    <h3 class="fw-bolder my-4" style="margin-right: 1.5rem">
+      لیست مراکز
+      <span class="text-muted mt-1 fw-bold fs-7"> از بین {{ totalElements }} مرکز </span>
+    </h3>
+    <mat-paginator [length]="totalElements"
+                   [pageIndex]="currentPage"
+                   [pageSize]="pageSize"
+                   [pageSizeOptions]="[5, 10, 25, 100]"
+                   (page)="onPageChange($event)">
+    </mat-paginator>
+  </div>
+
+  <div class="row g-6 g-xl-9">
+    <div class="col-md-6 col-xl-4" *ngFor="let center of centerList">
+
+      <app-center-card
+        icon="./assets/media/products/center.png"
+        [id]="center.id"
+        [title]="center.name"
+        [description]="center.city.concat(' - ').concat(center.country)"
+        [date]="center.createTimeStamp"
+        [budget]="center.tabletCount"
+        [progress]="50"
+        [donors]="center.donors"></app-center-card>
+    </div>
+  </div>
+</ng-template>

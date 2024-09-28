@@ -1,0 +1,22 @@
+.mat-raised-button.mat-primary {
+  background-color: white;
+  color: green;
+}
+
+.mat-raised-button.mat-primary:hover {
+  background-color: lightgreen;
+}
+
+/* Flexbox centering for the spinner */
+.spinner-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.spinner-row td {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50px; /* Adjust height if needed */
+}

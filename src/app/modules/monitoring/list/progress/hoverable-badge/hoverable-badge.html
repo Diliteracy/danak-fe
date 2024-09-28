@@ -1,0 +1,15 @@
+<span class="text-muted fw-bold fs-7"
+  (mouseenter)="isHovered = true"
+  (mouseleave)="isHovered = false">
+  <ng-container *ngIf="isHovered; else defaultText">
+    <div @fadeInDelayed>
+    {{ tabletName }}
+      <button class="small-icon-button" mat-icon-button (click)="copyToClipboard(tabletName)">
+      <mat-icon>content_copy</mat-icon>
+    </button>
+    </div>
+  </ng-container>
+  <ng-template #defaultText>
+    <span class="badge badge-danger badge-outline"  @fadeInOut>تبلت رجیستر نشده</span>
+  </ng-template>
+</span>

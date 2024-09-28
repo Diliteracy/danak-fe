@@ -1,0 +1,10 @@
+<app-tables-user
+  [userList]="userList"
+  [totalElements]="totalElements"
+  [totalPages]="totalPages"
+  [pageSize]="pageSize"
+  (pageChange)="onPageChange($event)"
+  (archiveUserConfirm)="onArchiveUserConfirm($event)"
+  (restoreUserConfirm)="onRestoreUserConfirm($event)"
+  (recoveryPhraseUserConfirm)="onRecoveryPhraseUserConfirm($event)"
+  class="card mb-5 mb-xl-8"></app-tables-user>

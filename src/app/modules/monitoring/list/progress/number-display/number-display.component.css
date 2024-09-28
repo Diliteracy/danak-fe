@@ -1,0 +1,7 @@
+.number-display {
+  font-weight: bold;
+  height: 45px;
+  width: 45px;
+  text-align: center;
+  line-height: 45px; /* Vertically center the number */
+}

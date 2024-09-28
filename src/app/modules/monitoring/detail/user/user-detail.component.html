@@ -1,0 +1,229 @@
+<div *ngIf="(isLoadingSubject | async); else loadedContent">
+  <!-- Loading Spinner -->
+  <div class="spinner-border" role="status">
+    <span class="sr-only"></span>
+  </div>
+</div>
+<ng-template #loadedContent>
+  <div class="card mb-5 mb-xl-10">
+    <div class="card-body pt-9 pb-0">
+      <div class="d-flex flex-wrap flex-sm-nowrap mb-3">
+        <div class="me-7 mb-4">
+          <div class="symbol symbol-100px symbol-lg-160px symbol-fixed position-relative">
+            <img src="./assets/media/svg/avatars/user.png" alt="Metronic"/>
+          </div>
+        </div>
+
+        <div class="flex-grow-1">
+          <div class="d-flex justify-content-between align-items-start flex-wrap mb-2">
+            <div class="d-flex flex-column">
+              <div class="d-flex align-items-center mb-2">
+                <a class="text-gray-800 text-hover-primary fs-2 fw-bolder me-1 cursor-pointer">
+                  {{ response.firstName }} {{ response.lastName }}
+                </a>
+                <a class="cursor-pointer">
+                  <app-keenicon name="verify" class="fs-1 text-primary"></app-keenicon>
+                </a>
+                <app-time-ago *ngIf="!response?.archived" [connection]="true"
+                              [createTimeStamp]="lastActivityTimeStamp(response.activities)"></app-time-ago>
+                <span class="badge badge-light-danger" *ngIf="response?.archived">کاربر آرشیو شده</span>
+              </div>
+
+              <div class="d-flex flex-wrap fw-bold fs-6 mb-4 pe-2">
+                <a class="d-flex align-items-center text-gray-500 text-hover-primary me-5 mb-2 cursor-pointer">
+                  <app-keenicon name="profile-circle" class="fs-4 me-1"></app-keenicon>
+                  <span *ngIf="!response.archived">کودک در حال آموزش</span>
+                  <span *ngIf="response.archived">کودک آرشیو شده</span>
+                </a>
+                <a class="d-flex align-items-center text-gray-500 text-hover-primary me-5 mb-2 cursor-pointer">
+                  <app-keenicon name="geolocation" class="fs-4 me-1"></app-keenicon>
+                  {{ resolveAddress(response.tablet) }}
+                </a>
+                <a class="d-flex align-items-center text-gray-500 text-hover-primary mb-2 cursor-pointer">
+                  <app-keenicon name="geolocation" class="fs-4 me-1"></app-keenicon>
+                  {{ resolveTablet(response.tablet) }}
+                </a>
+              </div>
+            </div>
+
+            <div class="d-flex my-4">
+
+              <app-keenicon name="phone" class="fs-3 d-none"></app-keenicon>
+              <div *ngIf="(isLoadingWatchList | async); else loadedWatchListStatus">
+                <span class="indicator-progress">
+                    Please wait...
+                </span>
+                <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+              </div>
+              <ng-template #loadedWatchListStatus>
+                <button
+                  *ngIf="!response.watching"
+                  class="btn btn-sm btn-active-info me-2 cursor-pointer"
+                  id="kt_user_follow_button"
+                  (click)="addToWatchList()">
+                  <span class="indicator-label">اضافه کردن به تحت نظر</span>
+                </button>
+                <button
+                  *ngIf="response.watching"
+                  class="btn btn-sm btn-info me-2 cursor-pointer"
+                  (click)="removeFromWatchList()">
+                  <span class="indicator-label">حذف از لیست تحت نظر</span>
+                </button>
+              </ng-template>
+              <button
+                *ngIf="!response.watching"
+                class="btn btn-sm btn-active-info me-2 cursor-pointer"
+                (click)="openDescriptionPhraseModal()">
+                <span class="indicator-label">اضافه کردن توضیحات</span>
+              </button>
+              <button
+                class="btn btn-sm btn-active-info me-3 cursor-pointer"
+                (click)="openUserRecoveryPhraseModal()">
+                تخصیص عبارت بازیابی
+              </button>
+              <button
+                *ngIf="response.archived"
+                class="btn btn-sm btn-primary me-3 cursor-pointer"
+                (click)="openUserRestoreModal()">
+                واگرد
+              </button>
+              <button
+                *ngIf="!response.archived"
+                class="btn btn-sm btn-danger me-3 cursor-pointer"
+                (click)="openUserArchiveModal()">
+                آرشیو
+              </button>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap flex-stack">
+            <div class="d-flex flex-column flex-grow-1 pe-8">
+              <div class="d-flex flex-wrap">
+                <div class="border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 me-6 mb-3">
+                  <div class="d-flex align-items-center">
+                    <app-keenicon name="arrow-up" class="fs-3 text-success me-2"></app-keenicon>
+                    <div class="fs-2 fw-bolder">{{ sumCompletedActivities(response.activities) }}</div>
+                  </div>
+
+                  <div class="fw-bold fs-6 text-gray-500">یکانه های تکمیل شده</div>
+                </div>
+
+                <div class="border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 me-6 mb-3">
+                  <div class="d-flex align-items-center">
+                    <app-keenicon name="phone" class="fs-3 text-danger me-2"></app-keenicon>
+                    <div class="fs-2 fw-bolder">{{ response.id }}</div>
+                  </div>
+
+                  <div class="fw-bold fs-6 text-gray-500">شماره یکتای سراسری</div>
+                </div>
+
+                <div class="border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 me-6 mb-3">
+                  <div class="d-flex align-items-center">
+                    <app-keenicon name="arrow-up" class="fs-3 text-success me-2"></app-keenicon>
+                    <div class="fs-2 fw-bolder">{{ resolveVersion(response.activities) }}</div>
+                  </div>
+
+                  <div class="fw-bold fs-6 text-gray-500">نسخه در دست</div>
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="response.recoveryPhrase" class="d-flex align-items-center w-200px w-sm-300px flex-column mt-3">
+              <div class="d-flex justify-content-between w-100 mt-auto mb-2">
+                <span class="fw-bold fs-6 text-gray-500">عبارت بازیابی تعریف شده کاربر</span>
+              </div>
+              <div class="h-5px mx-3 w-100 bg-light mb-3">
+                {{ response.recoveryPhrase }}
+              </div>
+            </div>
+            <div *ngIf="response.description" class="d-flex align-items-center w-200px w-sm-300px flex-column mt-3">
+              <div class="d-flex justify-content-between w-100 mt-auto mb-2">
+                <span class="fw-bold fs-6 text-gray-500">توضیحات کاربر</span>
+              </div>
+              <div class="h-5px mx-3 w-100 bg-light mb-3">
+                {{ response.description }}
+              </div>
+            </div>
+            <div class="d-flex align-items-center w-200px w-sm-300px flex-column mt-3">
+              <div class="d-flex justify-content-between w-100 mt-auto mb-2">
+                <span class="fw-bold fs-6 text-gray-500">وضعیت تکمیل داناک</span>
+                <span class="fw-bolder fs-6">{{ percentCompletedActivities(response.activities) }}%</span>
+              </div>
+              <div class="h-5px mx-3 w-100 bg-light mb-3">
+                <div
+                  class="bg-success rounded h-5px"
+                  role="progressbar"
+                  [style.width]="percentCompletedActivities(response.activities) + '%'"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex overflow-auto h-55px">
+        <ul class="nav nav-stretch nav-line-tabs nav-line-tabs-2x border-transparent fs-5 fw-bolder flex-nowrap">
+          <li class="nav-item">
+            <a
+              class="nav-link text-active-primary me-6"
+              routerLink="overview"
+              [queryParams]="{id:userId}"
+              routerLinkActive="active"
+            >
+              روند پیشرفت
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link text-active-primary me-6"
+              routerLink="tablet"
+              [queryParams]="{id:userId}"
+              routerLinkActive="active"
+            >
+              تبلت
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link text-active-primary me-6"
+              routerLink="center"
+              [queryParams]="{id:userId}"
+
+              routerLinkActive="active"
+            >
+              مرکز
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-active-primary me-6"
+               routerLink="facilitator"
+               [queryParams]="{id:userId}"
+               routerLinkActive="active">
+              تسهیلگر
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <router-outlet></router-outlet>
+</ng-template>
+<app-archive-user-modal
+  [isVisible]="archiveModalVisible"
+  [restoreMode]="restoreMode"
+  (close)="archiveModalVisible = false"
+  (confirm)="handleArchiveUserConfirm()"
+  (confirmRestore)="handleRestoreUserConfirm()">
+</app-archive-user-modal>
+<app-recovery-phrase-user-modal
+  [inputString]="currentRecoveryPhrase"
+  [isVisible]="recoveryModalVisible"
+  (close)="recoveryModalVisible = false"
+  (confirm)="handleRecoveryUserConfirm($event)">
+</app-recovery-phrase-user-modal>
+<app-description-user-modal
+  [inputString]="currentDescription"
+  [isVisible]="descriptionModalVisible"
+  (close)="descriptionModalVisible = false"
+  (confirm)="handleDescriptionUserConfirm($event)">
+</app-description-user-modal>

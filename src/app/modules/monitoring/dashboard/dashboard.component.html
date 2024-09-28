@@ -1,0 +1,45 @@
+<div *ngIf="(isLoadingSubject | async); else loadedContent">
+  <!-- Loading Spinner -->
+  <div class="spinner-border" role="status">
+    <span class="sr-only"></span>
+  </div>
+</div>
+
+<ng-template #loadedContent>
+  <div class="row gy-5 g-xl-8">
+    <div class="col-xxl-4">
+      <app-access-panel *ngIf="dashboardResponse" [response]="dashboardResponse" class="card card-xl-stretch mb-xl-8" chartColor="danger" chartHeight="200px"
+                        strokeColor="#cb1e46"></app-access-panel>
+    </div>
+    <!--  <div class="col-xxl-4">-->
+    <!--    <app-progress-time-line class="card card-xxl-stretch"></app-progress-time-line>-->
+    <!--  </div>-->
+    <div class="col-xxl-6">
+      <app-units-children-reports *ngIf="dashboardResponse" [response]="dashboardResponse" class="card card-xxl-stretch-50 mb-5 mb-xl-8"
+                                  chartColor="primary" chartHeight="175px"></app-units-children-reports>
+      <app-received-reports *ngIf="dashboardResponse" [response]="dashboardResponse" class="card card-xxl-stretch-50 mb-5 mb-xl-8"
+                            chartColor="primary" chartHeight="150px"></app-received-reports>
+    </div>
+    <div>
+      <app-map-items *ngIf="centersForMap" [items]="centersForMap" class="card card-xxl-stretch mb-xl-3"></app-map-items>
+    </div>
+  </div>
+  <!-- end::Row -->
+
+  <!-- begin::Row -->
+  <div class="row gy-5 gx-xl-8">
+
+
+    <div class="col-xxl-4">
+      <app-latest-tablets *ngIf="tablets" [tablets]="tablets" class="card card-xxl-stretch mb-xl-3"></app-latest-tablets>
+    </div>
+    <div class="col-xxl-6">
+      <app-latest-users *ngIf="users" [users]="users" [totalUsers]="totalUsers"  class="card card-xxl-stretch mb-5 mb-xl-8"></app-latest-users>
+    </div>
+  </div>
+  <!--&lt;!&ndash; end::Row &ndash;&gt;-->
+  <!--<div class="col-xl-4">-->
+  <!--  <app-recent-logs class="card card-xl-stretch mb-xl-8"></app-recent-logs>-->
+  <!--</div>-->
+
+</ng-template>

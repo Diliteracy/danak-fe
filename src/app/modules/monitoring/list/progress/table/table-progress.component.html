@@ -1,0 +1,168 @@
+<!-- begin::Header -->
+<div class="card-header border-0 pt-5">
+  <h3 class="card-title align-items-start flex-column">
+    <span class="card-label fw-bolder fs-3 mb-1">فعالیت های کاربران</span>
+    <br>
+    <span class="text-muted mt-1 fw-bold fs-7">فعالیت های اخیری که از تبلت ها به دست ما رسیده</span>
+  </h3>
+  <mat-paginator [length]="totalElements"
+                 [pageIndex]="0"
+                 [pageSize]="pageSize"
+                 [pageSizeOptions]="[5, 10, 25, 100]"
+                 (page)="onPageChange($event)">
+  </mat-paginator>
+  <div class="card-toolbar">
+    <div class="d-flex mb-10">
+      <form data-kt-search-element="form" class="w-100 position-relative mb-5 mb-lg-0" autocomplete="off">
+        <!--begin::Hidden input(Added to disable form autocomplete)-->
+        <input type="hidden">
+        <!--end::Hidden input-->
+        <!--begin::Icon-->
+        <span [inlineSVG]="'./assets/media/icons/duotune/general/gen021.svg'"
+              class="svg-icon svg-icon-2 svg-icon-lg-3 svg-icon-gray-800 position-absolute top-50 translate-middle-y ms-5"></span>
+        <!--end::Icon-->
+        <!--begin::Input-->
+        <input type="text" class="search-input form-control form-control-solid ps-13" name="search"
+               [ngModel]="searchText | async" (ngModelChange)="updateSearchText($event)" placeholder="جست و جو..."
+               data-kt-search-element="input">
+        <!--end::Input-->
+        <ng-container *ngIf="!searchLoadCompleted">
+          <!--begin::Spinner-->
+          <span class="position-absolute top-50 end-0 translate-middle-y lh-0 me-5" data-kt-search-element="spinner">
+        <span class="spinner-border h-15px w-15px align-middle text-gray-500"></span>
+      </span>
+          <!--end::Spinner-->
+        </ng-container>
+
+        <ng-container *ngIf="searchLoadCompleted">
+          <ng-container *ngIf="searchText | async">
+            <!--begin::Reset-->
+            <span (click)="resetSearchText()"
+                  class="btn btn-flush btn-active-color-primary position-absolute top-50 end-0 translate-middle-y lh-0 me-4"
+                  data-kt-search-element="clear">
+          <span [inlineSVG]="'./assets/media/icons/duotune/arrows/arr061.svg'"
+                class="svg-icon svg-icon-2 svg-icon-lg-1 me-0"></span>
+        </span>
+            <!--end::Reset-->
+          </ng-container>
+        </ng-container>
+      </form>
+      <div class="flex-shrink-0 ms-2">
+        <!--begin::Menu toggle-->
+        <button type="button" class="btn btn-icon btn-bg-light btn-active-icon-primary btn-color-gray-500"
+                data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+          <span [inlineSVG]="'./assets/media/icons/duotune/general/gen031.svg'" class="svg-icon-2"></span>
+        </button>
+        <!--end::Menu toggle-->
+        <app-activity-filter-dropdown-menu
+          [centers]="centers"
+          [tablets]="tablets"
+          (apply)="onApply($event)"
+        ></app-activity-filter-dropdown-menu>
+      </div>
+    </div>
+    <ul class="nav">
+      <li class="nav-item">
+        <a class="nav-link btn btn-sm btn-color-muted btn-active btn-active-light-primary fw-bolder px-4 me-1 "
+           data-bs-toggle="tab">
+          ماه اخیر
+        </a>
+      </li>
+      <li class="nav-item">
+        <a
+          class="nav-link btn btn-sm btn-color-muted btn-active btn-active-light-primary fw-bolder px-4 me-1"
+          data-bs-toggle="tab">
+          سه ماه اخیر
+        </a>
+      </li>
+      <li class="nav-item">
+        <a
+          class="nav-link btn btn-sm btn-color-muted btn-active btn-active-light-primary fw-bolder px-4"
+          data-bs-toggle="tab">
+          شش ماه اخیر
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
+<!-- end::Header -->
+<!-- begin::Body -->
+<div class="card-body py-3">
+  <div class="tab-content">
+    <!-- begin::Tap pane -->
+    <div>
+      <!-- begin::Table container -->
+      <div class="table-responsive">
+        <!-- begin::Table -->
+        <table class="table align-middle gs-0 gy-3">
+          <!-- begin::Table head -->
+          <thead>
+          <tr>
+            <th class="p-0 w-50px"></th>
+            <th class="p-0 min-w-150px"></th>
+            <th class="p-0 min-w-140px"></th>
+            <th class="p-0 min-w-120px"></th>
+          </tr>
+          </thead>
+          <!-- end::Table head -->
+          <!-- begin::Table body -->
+          <tbody>
+
+          <tr *ngFor="let item of progressList">
+            <td>
+              <div class="symbol symbol-50px me-2">
+                    <span class="symbol-label">
+                      <app-number-display [numberToShow]="item.index"></app-number-display>
+                    </span>
+              </div>
+            </td>
+            <td>
+              <a href="#"
+                 routerLink="/monitoring/user/details/overview"
+                 [queryParams]="{id: item.tabletUserId}"
+                 routerLinkActive="active"
+                 class="text-gray-900 fw-bolder text-hover-primary mb-1 fs-6">
+                {{ item.firstName }} {{ item.lastName }}
+              </a>
+              <span class="text-muted fw-bold d-block">
+              <ng-container *ngIf="item.center; else noCenter">
+                <span class="text-muted fw-bold d-block fs-7">{{ item.center.city }} - {{ item.center.country }}</span>
+                <span class="text-muted fw-bold d-block fs-7">{{ item.center.name }}</span>
+              </ng-container>
+              <ng-template #noCenter>
+                <span class="badge badge-warning badge-outline">مرکز تخصیص داده نشده</span>
+              </ng-template>
+              <ng-container *ngIf="item.tabletIdentifier; else noTabletIdentifier">
+                <span class="text-muted fw-bold d-block fs-7">{{ item.tabletIdentifier }}</span>
+              </ng-container>
+              <ng-template #noTabletIdentifier>
+                <br />
+                <app-hoverable-badge [tabletName]="item.tabletName"></app-hoverable-badge>
+              </ng-template>
+              </span>
+            </td>
+            <td>
+              <span class="text-muted fw-bold d-block fs-7">فعالیت در بازه</span>
+              <span class="fw-bolder d-block fs-5" [ngClass]="getLastChangeSumDisplay(item.userActivities).class">
+                {{ getLastChangeSumDisplay(item.userActivities).value }}
+              </span>
+            </td>
+            <td class="text-end">
+              <span class="text-primary fs-7 fw-bolder"><app-time-ago
+                [createTimeStamp]="item.userActivities[0].createTimeStamp"></app-time-ago></span>
+            </td>
+          </tr>
+          </tbody>
+          <!-- end::Table body -->
+        </table>
+        <!-- Load more button -->
+        <div *ngIf="isLoadingMore || !initialLoadCompleted" class="spinner-row">
+          <mat-progress-spinner [diameter]="30" mode="indeterminate"></mat-progress-spinner>
+        </div>
+      </div>
+      <!-- end::Table -->
+    </div>
+    <!-- end::Tap pane -->
+  </div>
+</div>
+<!-- end::Body -->

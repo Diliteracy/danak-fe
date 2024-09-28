@@ -1,0 +1,90 @@
+<div *ngIf="(!tablets || tablets.length === 0); else notEmptyTablets"
+     class="notice d-flex bg-light-warning rounded border-warning border border-dashed p-6">
+  <app-keenicon name="information-5" class="fs-2 text-warning me-4"></app-keenicon>
+  <div class="d-flex flex-stack flex-grow-1">
+    <div class="fw-bold">
+      <h4 class="text-gray-800 fw-bolder">تبلتی تعریف نشده است!</h4>
+      <div class="fs-6 text-gray-600">
+        برای این موجودیت تبلتی تعریف نشده است.
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #notEmptyTablets>
+  <div *ngFor="let tablet of tablets" class="card mb-5 mb-xl-10" id="kt_profile_details_view">
+    <div class="card-header cursor-pointer">
+      <div class="card-title m-0">
+        <h3 class="fw-bolder m-0">
+          <a href="#" routerLink="/monitoring/tablet/details/overview"
+                                     [queryParams]="{id: tablet.id}"
+                                     routerLinkActive="active"
+                                     class="text-gray-800 text-hover-primary fw-bolder">جزییات تبلت
+        </a></h3>
+        &nbsp;
+        <span *ngIf="!tablet?.identifier" class="badge badge-danger">رجیستر نشده</span>
+      </div>
+    </div>
+
+    <div class="card-body p-9">
+      <div class="row mb-7" *ngIf="tablet?.identifier">
+        <label class="col-lg-4 fw-bold text-muted">شناسه داخلی</label>
+
+        <div class="col-lg-8">
+          <span class="fw-bold fs-6"><a href="#" routerLink="/monitoring/tablet/details/overview"
+                                        [queryParams]="{id: tablet.id}"
+                                        routerLinkActive="active"
+                                        class="text-gray-800 text-hover-primary fw-bolder">{{ tablet?.identifier }}</a></span>
+        </div>
+      </div>
+      <div class="row mb-7" *ngIf="tablet?.createTimeStamp || tablet?.updateTimeStamp">
+        <label class="col-lg-4 fw-bold text-muted">تاریخ اولین ارتباط</label>
+
+        <div class="col-lg-8">
+          <ng-container *ngIf="tablet?.updateTimeStamp; else noUpdateTimeStamp;">
+            <span class="fw-bolder fs-6 text-gray-900"><a href="#" routerLink="/monitoring/tablet/details/overview"
+                                                          [queryParams]="{id: tablet.id}"
+                                                          routerLinkActive="active"
+                                                          class="text-gray-800 text-hover-primary fw-bolder">{{ tablet?.updateTimeStamp }}</a></span>
+          </ng-container>
+
+          <ng-template #noUpdateTimeStamp>
+            <span class="fw-bolder fs-6 text-gray-900"><a href="#" routerLink="/monitoring/tablet/details/overview"
+                                                          [queryParams]="{id: tablet.id}"
+                                                          routerLinkActive="active"
+                                                          class="text-gray-800 text-hover-primary fw-bolder">{{ tablet?.createTimeStamp }}</a></span>
+          </ng-template>
+        </div>
+      </div>
+
+      <div class="row mb-7" *ngIf="tablet?.name">
+        <label class="col-lg-4 fw-bold text-muted">شناسه اندروید</label>
+
+        <div class="col-lg-8 fv-row">
+          <span class="fw-bold fs-6"><a href="#" routerLink="/monitoring/tablet/details/overview"
+                                        [queryParams]="{id: tablet.id}"
+                                        routerLinkActive="active"
+                                        class="text-gray-800 text-hover-primary fw-bolder">{{ tablet?.name }}</a></span>
+        </div>
+      </div>
+
+      <div class="row mb-7" *ngIf="tablet?.model">
+        <label class="col-lg-4 fw-bold text-muted">
+          مدل دستگاه
+          <i
+            class="fas fa-exclamation-circle ms-1 fs-7"
+            data-bs-toggle="tooltip"
+            title="Phone number must be active"
+          ></i>
+        </label>
+
+        <div class="col-lg-8 d-flex align-items-center">
+          <span class="fw-bolder fs-6 me-2"><a href="#" routerLink="/monitoring/tablet/details/overview"
+                                               [queryParams]="{id: tablet.id}"
+                                               routerLinkActive="active"
+                                               class="text-gray-800 text-hover-primary fw-bolder">{{ tablet?.model }}</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>

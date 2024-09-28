@@ -1,0 +1,111 @@
+<div *ngIf="(!childrens || childrens.length === 0); else notEmptyChildren"
+     class="notice d-flex bg-light-warning rounded border-warning border border-dashed p-6">
+  <app-keenicon name="information-5" class="fs-2 text-warning me-4"></app-keenicon>
+  <div class="d-flex flex-stack flex-grow-1">
+    <div class="fw-bold">
+      <h4 class="text-gray-800 fw-bolder">کودکی تعریف نشده است!</h4>
+      <div class="fs-6 text-gray-600">
+        برای این موجودیت کودکی تعریف نشده است.
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #notEmptyChildren>
+  <div *ngFor="let child of childrens" class="card mb-5 mb-xl-10" id="kt_profile_details_view">
+    <div class="card-header cursor-pointer">
+      <div class="card-title m-0">
+        <h3 class="fw-bolder m-0">
+          <a routerLink="/monitoring/user/details/overview"
+             [queryParams]="{id: child.id}"
+             class="text-gray-800 text-hover-primary fw-bolder"
+             routerLinkActive="active">
+            جزییات کودک
+          </a>
+        </h3>
+      </div>
+    </div>
+
+    <div class="card-body p-9">
+      <div class="row mb-7" *ngIf="child.id">
+        <label class="col-lg-4 fw-bold text-muted">شماره یکتای سراسری</label>
+
+        <div class="col-lg-8">
+          <span class="fw-bolder text-gray-900">
+            <a routerLink="/monitoring/user/details/overview"
+               [queryParams]="{id: child.id}"
+               class="text-gray-800 text-hover-primary fw-bolder"
+               routerLinkActive="active">
+              {{ child.id }}
+            </a>
+          </span>
+        </div>
+      </div>
+      <div class="row mb-7" *ngIf="child.firstName">
+        <label class="col-lg-4 fw-bold text-muted">نام کامل</label>
+
+        <div class="col-lg-8">
+            <span class="fw-bolder fs-6 text-gray-900">
+            <a routerLink="/monitoring/user/details/overview"
+               [queryParams]="{id: child.id}"
+               class="text-gray-800 text-hover-primary fw-bolder"
+               routerLinkActive="active">
+            {{ child.firstName }} {{ child.lastName }}
+            </a>
+          </span>
+        </div>
+      </div>
+      <div class="row mb-7" *ngIf="child.createTimeStamp || child.updateTimeStamp">
+        <label class="col-lg-4 fw-bold text-muted">تاریخ آخرین ارتباط</label>
+
+        <div class="col-lg-8" *ngIf="child.createTimeStamp">
+          <span class="fw-bolder fs-6 text-gray-900">
+                        <a routerLink="/monitoring/user/details/overview"
+                           [queryParams]="{id: child.id}"
+                           class="text-gray-800 text-hover-primary fw-bolder"
+                           routerLinkActive="active">
+            {{ child.createTimeStamp }}
+                        </a>
+          </span>
+        </div>
+        <div class="col-lg-8" *ngIf="child.updateTimeStamp">
+          <span class="fw-bolder fs-6 text-gray-900">
+                        <a routerLink="/monitoring/user/details/overview"
+                           [queryParams]="{id: child.id}"
+                           class="text-gray-800 text-hover-primary fw-bolder"
+                           routerLinkActive="active">
+            {{ child.updateTimeStamp }}
+                        </a>
+          </span>
+        </div>
+      </div>
+
+      <div class="row mb-7" *ngIf="child.description">
+        <label class="col-lg-4 fw-bold text-muted">توضیحات</label>
+
+        <div class="col-lg-8 fv-row">
+          <span class="fw-bold fs-6">
+                        <a routerLink="/monitoring/user/details/overview"
+                           [queryParams]="{id: child.id}"
+                           class="text-gray-800 text-hover-primary fw-bolder"
+                           routerLinkActive="active">
+            {{ child.description }}
+                        </a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="childrens.length === 0"
+       class="notice d-flex bg-light-warning rounded border-warning border border-dashed p-6">
+    <app-keenicon name="information-5" class="fs-2 text-warning me-4"></app-keenicon>
+    <div class="d-flex flex-stack flex-grow-1">
+      <div class="fw-bold">
+        <h4 class="text-gray-800 fw-bolder">تبلت بدون کودک</h4>
+        <div class="fs-6 text-gray-600">
+          برای تبلت فعلی اطلاعات کودکی ارسال نشده است.
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>

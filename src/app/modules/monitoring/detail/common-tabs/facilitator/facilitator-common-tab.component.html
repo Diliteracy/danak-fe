@@ -1,0 +1,163 @@
+<div *ngFor="let facilitator of facilitators" class="card mb-5 mb-xl-10" id="kt_profile_details_view">
+  <div class="card-header cursor-pointer">
+    <div class="card-title m-0">
+      <h3 class="fw-bolder m-0">
+        <a routerLink="/monitoring/facilitator/details/overview"
+           [queryParams]="{id: facilitator.id}"
+           class="text-gray-800 text-hover-primary fw-bolder"
+           routerLinkActive="active">
+          جزییات تسهیلگر
+        </a>
+      </h3>
+    </div>
+  </div>
+
+  <div class="card-body p-9">
+    <div class="row mb-7" *ngIf="facilitator.name">
+      <label class="col-lg-4 fw-bold text-muted">نام کامل</label>
+
+      <div class="col-lg-8">
+        <span class="fw-bolder fs-6 text-gray-900">
+          <a routerLink="/monitoring/facilitator/details/overview"
+             [queryParams]="{id: facilitator.id}"
+             class="text-gray-800 text-hover-primary fw-bolder"
+             routerLinkActive="active">
+          {{ facilitator.name }} {{ facilitator.familyName }}
+          </a>
+        </span>
+      </div>
+    </div>
+
+    <div class="row mb-7" *ngIf="facilitator.occupation">
+      <label class="col-lg-4 fw-bold text-muted">شغل</label>
+
+      <div class="col-lg-8 fv-row">
+        <span class="fw-bold fs-6">
+          <a routerLink="/monitoring/facilitator/details/overview"
+             [queryParams]="{id: facilitator.id}"
+             class="text-gray-800 text-hover-primary fw-bolder"
+             routerLinkActive="active">
+          {{ facilitator.occupation }}
+          </a>
+        </span>
+      </div>
+    </div>
+    <div class="row mb-7" *ngIf="facilitator.workPlace">
+      <label class="col-lg-4 fw-bold text-muted">آدرس محل کار</label>
+
+      <div class="col-lg-8 fv-row">
+        <span class="fw-bold fs-6">
+          <a routerLink="/monitoring/facilitator/details/overview"
+             [queryParams]="{id: facilitator.id}"
+             class="text-gray-800 text-hover-primary fw-bolder"
+             routerLinkActive="active">
+          {{ facilitator.workPlace }}
+          </a>
+        </span>
+      </div>
+    </div>
+
+    <div class="row mb-7" *ngIf="facilitator.workPlacePhone">
+      <label class="col-lg-4 fw-bold text-muted">
+        شماره تلفن همراه
+        <i
+          class="fas fa-exclamation-circle ms-1 fs-7"
+          data-bs-toggle="tooltip"
+          title="Phone number must be active"
+        ></i>
+      </label>
+
+      <div class="col-lg-8 d-flex align-items-center">
+        <span class="fw-bolder fs-6 me-2">
+          <a routerLink="/monitoring/facilitator/details/overview"
+             [queryParams]="{id: facilitator.id}"
+             class="text-gray-800 text-hover-primary fw-bolder"
+             routerLinkActive="active">
+          {{ facilitator.workPlacePhone }}
+        </a>
+        </span>
+        <span class="badge badge-info">تایید نشده</span>
+      </div>
+    </div>
+
+    <div class="row mb-7" *ngIf="facilitator.email">
+      <label class="col-lg-4 fw-bold text-muted">ایمیل</label>
+
+      <div class="col-lg-8">
+        <a class="text-gray-800 text-hover-primary fw-bolder"
+           [href]="'mailto:' + facilitator.email">
+          {{ facilitator.email }}
+        </a>
+      </div>
+    </div>
+
+    <div class="row mb-7" *ngIf="facilitator.country">
+      <label class="col-lg-4 fw-bold text-muted">
+        استان
+        <i
+          class="fas fa-exclamation-circle ms-1 fs-7"
+          data-bs-toggle="tooltip"
+          title="Country of origination"
+        ></i>
+      </label>
+
+      <div class="col-lg-8">
+        <span class="fw-bolder fs-6 text-gray-900">
+          <a routerLink="/monitoring/facilitator/details/overview"
+             [queryParams]="{id: facilitator.id}"
+             class="text-gray-800 text-hover-primary fw-bolder"
+             routerLinkActive="active">
+          {{ facilitator.country }}
+          </a>
+        </span>
+      </div>
+    </div>
+
+    <div class="row mb-7" *ngIf="facilitator.city">
+      <label class="col-lg-4 fw-bold text-muted">شهر یا روستا</label>
+
+      <div class="col-lg-8">
+        <span class="fw-bolder fs-6 text-gray-900">
+          <a routerLink="/monitoring/facilitator/details/overview"
+             [queryParams]="{id: facilitator.id}"
+             class="text-gray-800 text-hover-primary fw-bolder"
+             routerLinkActive="active">
+          {{ facilitator.city }}
+          </a>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+<div *ngIf="!center" class="notice d-flex bg-light-warning rounded border-warning border border-dashed p-6">
+  <app-keenicon name="information-5" class="fs-2 text-warning me-4"></app-keenicon>
+  <div class="d-flex flex-stack flex-grow-1">
+    <div class="fw-bold">
+      <h4 class="text-gray-800 fw-bolder">تسهیلگر تخصیص داده نشده!</h4>
+      <div class="fs-6 text-gray-600">
+        برای تبلتی که در دست این کودک است مرکزی مشخص نشده است. در ابتدا
+        <a class="fw-bolder" routerLink="/crafted/account/settings">
+          {{ " " }}
+          مرکز را برای تبلت تعیین کنید
+        </a>
+        و سپس برای مرکز تسهیلگر تعیین نمایید.
+      </div>
+    </div>
+  </div>
+</div>
+<div *ngIf="center && (!center?.facilitators || center?.facilitators.length===0)"
+     class="notice d-flex bg-light-warning rounded border-warning border border-dashed p-6">
+  <app-keenicon name="information-5" class="fs-2 text-warning me-4"></app-keenicon>
+  <div class="d-flex flex-stack flex-grow-1">
+    <div class="fw-bold">
+      <h4 class="text-gray-800 fw-bolder">تسهیلگر تخصیص داده نشده!</h4>
+      <div class="fs-6 text-gray-600">
+        برای مرکز فعلی کودک تسهیلگری وجود ندارد لطفا
+        <a class="fw-bolder" routerLink="/crafted/account/settings">
+          {{ " " }}
+          تسهیلگری را برای مرکز تعیین کنید
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,286 @@
+<div class="card mb-5 mb-xl-10">
+  <div
+    class="card-header border-0 cursor-pointer"
+    role="button"
+    data-bs-toggle="collapse"
+    data-bs-target="#kt_account_profile_details"
+    aria-expanded="true"
+    aria-controls="kt_account_profile_details">
+    <div class="card-title m-0">
+      <h3 class="fw-bolder m-0" *ngIf="facilitatorId">فرم ویرایش مدیر یا تسهیلگر</h3>
+      <h3 class="fw-bolder m-0" *ngIf="!facilitatorId">فرم ثبت نام مدیر یا تسهیلگر</h3>
+    </div>
+  </div>
+  <div id="kt_account_profile_details" class="collapse show">
+    <form novalidate="" class="form" (ngSubmit)="saveSettings(facilitatorForm)" #facilitatorForm="ngForm">
+      <div class="card-body border-top p-9">
+        <div class="row mb-6">
+          <div class="col-lg-8">
+            <div
+              class="image-input image-input-outline"
+              data-kt-image-input="true"
+              [style.background-image]="'url(./assets/media/avatars/blank.png'">
+              <div class="image-input-wrapper w-125px h-125px"
+                   [style.background-image]="'url(./assets/media/avatars/facilitator.png'"></div>
+            </div>
+          </div>
+        </div>
+        <div class="row mb-6">
+          <label class="col-lg-4 col-form-label required fw-bold fs-6">نام کامل</label>
+          <div class="col-lg-8">
+            <div class="row">
+              <div class="col-lg-6 fv-row">
+                <input
+                  required
+                  [value]="name"
+                  (change)="onNameChange($event)"
+                  type="text"
+                  class="form-control form-control-lg form-control-solid mb-3 mb-lg-0"
+                  placeholder="نام"
+                  name="fName"
+                />
+              </div>
+              <div class="col-lg-6 fv-row">
+                <input
+                  required
+                  [value]="familyName"
+                  (change)="onLastNameChange($event)"
+                  type="text"
+                  class="form-control form-control-lg form-control-solid"
+                  placeholder="نام خانوادگی"
+                  name="lName"
+                />
+              </div>
+            </div>
+            <div class="fv-plugins-message-container" *ngIf="name==='' && submitPressed">
+              <div class="fv-help-block" style="color: red">نیاز است که نام تسهیلگر وارد شود.</div>
+            </div>
+            <div class="fv-plugins-message-container" *ngIf="familyName==='' && submitPressed">
+              <div class="fv-help-block" style="color: red">نیاز است که نام خانوادگی تسهیلگر وارد شود.</div>
+            </div>
+          </div>
+        </div>
+        <div class="row mb-6">
+          <label class="col-lg-4 col-form-label fw-bold fs-6">کدملی</label>
+          <div class="col-lg-8 fv-row">
+            <input
+              [value]="nationalCode"
+              (change)="onNationalCodeChange($event)"
+              type="text"
+              class="form-control form-control-lg form-control-solid"
+              placeholder="کدملی"
+              name="company"
+            />
+            <!--            <div class="fv-plugins-message-container" *ngIf="!occupation && submitPressed">-->
+            <!--              <div class="fv-help-block" style="color: red">نیاز است که شغل تسهیلگر وارد شود.</div>-->
+            <!--            </div>-->
+          </div>
+        </div>
+        <div class="row mb-6">
+          <label class="col-lg-4 col-form-label fw-bold fs-6">شغل</label>
+          <div class="col-lg-8 fv-row">
+            <input
+              [value]="occupation"
+              (change)="onChangeOccupation($event)"
+              type="text"
+              class="form-control form-control-lg form-control-solid"
+              placeholder="شغل"
+              name="company"
+            />
+            <!--            <div class="fv-plugins-message-container" *ngIf="!occupation && submitPressed">-->
+            <!--              <div class="fv-help-block" style="color: red">نیاز است که شغل تسهیلگر وارد شود.</div>-->
+            <!--            </div>-->
+          </div>
+        </div>
+        <div class="row mb-6">
+          <label class="col-lg-4 col-form-label fw-bold fs-6">محل کار</label>
+          <div class="col-lg-8 fv-row">
+            <input
+              [value]="workPlace"
+              (change)="onWorkPlaceChange($event)"
+              type="text"
+              class="form-control form-control-lg form-control-solid"
+              placeholder="محل کار"
+              name="company"
+            />
+            <!--            <div class="fv-plugins-message-container" *ngIf="!occupation && submitPressed">-->
+            <!--              <div class="fv-help-block" style="color: red">نیاز است که شغل تسهیلگر وارد شود.</div>-->
+            <!--            </div>-->
+          </div>
+        </div>
+        <div class="row mb-6">
+          <label class="col-lg-4 col-form-label fw-bold fs-6">
+            <span class="required">شماره تلفن همراه</span>
+          </label>
+          <div class="col-lg-8 fv-row">
+            <div class="input-group">
+              <input
+                required
+                [value]="workPlacePhone"
+                (change)="onPhoneChange($event)"
+                type="tel"
+                class="form-control form-control-lg form-control-solid"
+                placeholder="شماره تلفن"
+              />
+              <span class="input-group-text">98+</span>
+            </div>
+            <div class="form-text">
+              ممکن است از این شماره تلفن از طریق SMS برای ورود به سیستم استفاده شود.
+            </div>
+            <div class="fv-plugins-message-container" *ngIf="phoneInvalid && submitPressed">
+              <div class="fv-help-block" style="color: red">فرمت شماره تلفن همراه درست نیست شماره را مانند 9123456789
+                وارد کنید
+              </div>
+            </div>
+            <div class="fv-plugins-message-container" *ngIf="workPlacePhone==='' && submitPressed">
+              <div class="fv-help-block" style="color: red">شماره تلفن همراه نیاز است.</div>
+            </div>
+          </div>
+        </div>
+        <div class="row mb-6">
+          <label class="col-lg-4 col-form-label fw-bold fs-6"><span class="required">ایمیل</span></label>
+          <div class="col-lg-8 fv-row">
+            <input
+              required
+              [value]="email"
+              (change)="onEmailChange($event)"
+              type="email"
+              class="form-control form-control-lg form-control-solid"
+              placeholder="ایمیل سازمانی"
+              name="contactPhone" />
+            <div class="form-text">
+              بهتر است که از ایمیل سازمانی استفاده شود تا قابلیت مدیریت بهتری داشته باشد.
+            </div>
+            <div class="fv-plugins-message-container" *ngIf="email==='' && submitPressed">
+              <div class="fv-help-block" style="color: red">وارد کردن ایمیل نیاز است.</div>
+            </div>
+            <div class="fv-plugins-message-container"
+                 *ngIf="email!=='' && !validateEmail(email) && submitPressed">
+              <div class="fv-help-block" style="color: red">فرمت ایمیل رعایت نشده است.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-6">
+          <label class="col-lg-4 col-form-label required fw-bold fs-6">رمز عبور</label>
+          <div class="col-lg-8">
+            <div class="row">
+              <div class="col-lg-6 fv-row">
+                <input type="password"
+                       class="form-control form-control-lg form-control-solid mb-3 mb-lg-0"
+                       placeholder="رمزعبور"
+                       name="fName"
+                       [disabled]="facilitatorId"
+                       required [(ngModel)]="facilitatorPassword"
+                />
+              </div>
+              <div class="col-lg-6 fv-row">
+                <input
+                  type="password"
+                  class="form-control form-control-lg form-control-solid"
+                  placeholder="تکرار رمز عبور"
+                  [disabled]="facilitatorId"
+                  name="lName"
+                  required [(ngModel)]="facilitatorConfirmPassword"
+                />
+              </div>
+              <div class="form-text" *ngIf="!facilitatorId">
+                حتما رمز عبور را جایی یادداشت داشته باشید تا حفظ شود.
+              </div>
+            </div>
+            <div class="fv-plugins-message-container"
+                 *ngIf="facilitatorPassword !== facilitatorConfirmPassword && submitPressed">
+              <div class="fv-help-block" style="color: red">رمز عبور با تکرارش فرق دارد.</div>
+            </div>
+            <div class="fv-plugins-message-container"
+                 *ngIf="!(facilitatorPassword && facilitatorConfirmPassword)  && submitPressed">
+              <div class="fv-help-block" style="color: red">رمز عبور و تکرارش مورد نیاز است.</div>
+            </div>
+            <div class="fv-plugins-message-container"
+                 *ngIf="facilitatorId">
+              <div class="fv-help-block" style="color: green">قابلیت تغییر رمز عبور هنگام ویرایش وجود ندارد.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-0">
+          <label class="col-lg-4 col-form-label fw-bold fs-6">قابلیت ورود با اس ام اس</label>
+          <div class="col-lg-8 d-flex align-items-center">
+            <div class="form-check form-check-solid form-switch fv-row">
+              <input
+                required [(ngModel)]="facilitatorOtpPhoneEnable"
+                class="form-check-input w-45px h-30px"
+                type="checkbox"/><label class="form-check-label"></label>
+            </div>
+          </div>
+        </div>
+        <div class="row mb-6">
+          <label class="col-lg-4 col-form-label fw-bold fs-6">مقطع تحصیلی</label>
+          <div class="col-lg-8 fv-row">
+            <select
+              required
+              [value]="educationType"
+              (change)="onEducationChange($event)"
+              class="form-select form-select-solid form-select-lg">
+              <option value="" disabled>لطفا مقطع انتخاب شود...</option>
+              <option value="SCHOOL">ابتدایی</option>
+              <option value="HIGH_SCHOOL">دیپلم</option>
+              <option value="DIPLOMA">لیسانس</option>
+              <option value="MASTERS">ارشد</option>
+              <option value="PHD">دکترا</option>
+            </select>
+            <!--            <div class="fv-plugins-message-container" *ngIf="!education && submitPressed">-->
+            <!--              <div class="fv-help-block" style="color: red">نیاز است که یک مقطع تحصیلی برای تسهیلگر انتخاب شود.</div>-->
+            <!--            </div>-->
+          </div>
+        </div>
+        <div class="row mb-6">
+          <label class="col-lg-4 col-form-label fw-bold fs-6">رشته تحصیلی</label>
+          <div class="col-lg-8 fv-row">
+            <input
+              [(ngModel)]="education"
+              type="text"
+              class="form-control form-control-lg form-control-solid"
+              placeholder="رشته تحصیلی"
+              name="company"
+            />
+            <!--            <div class="fv-plugins-message-container" *ngIf="!occupation && submitPressed">-->
+            <!--              <div class="fv-help-block" style="color: red">نیاز است که شغل تسهیلگر وارد شود.</div>-->
+            <!--            </div>-->
+          </div>
+        </div>
+        <div class="row mb-6">
+          <label class="col-lg-4 col-form-label fw-bold fs-6"><span class="required">مکان مرکز</span></label>
+          <div class="col-lg-8 fv-row">
+            <div class="form-group">
+              <input type="text" id="placeSearch" class="form-control form-control-lg form-control-solid"
+                     [value]="(city && country) ? city + ' ' + country : city || country"
+                     placeholder="اسم روستا یا شهر را جست و جو کنید..." />
+              <div class="form-text">
+                مکان مرکز را روی نقشه انتخاب کنید یا اسم محل را تایپ کنید و آن را پیدا کنید
+              </div>
+            </div>
+            <div id="map" style="height: 400px;"></div>
+            <div class="fv-plugins-message-container" *ngIf="submitPressed && !(this.latitude && this.longitude)">
+              <div class="fv-help-block" style="color: red">نیاز است که یک موقعیت مکانی انتخاب شود.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer d-flex justify-content-end py-6 px-9">
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="isLoading">
+          <ng-container *ngIf="!isLoading">ذخیره مدیر</ng-container>
+          <ng-container *ngIf="isLoading">
+            <span class="indicator-progress" [style.display]="'block'">
+              {{ " " }}لطفا منتظر بمانید...
+              <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+            </span>
+          </ng-container>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

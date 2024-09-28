@@ -1,0 +1,72 @@
+<!-- begin::Header -->
+<div class="card-header border-0 pt-5">
+  <h3 class="card-title align-items-start flex-column">
+    <span class="card-label fw-bolder fs-3 mb-1">نمودار لیست های تکمیل شده کاربر</span>
+    <span class="text-muted fw-bold fs-7">باقی مانده و کامل شده به تفکیک هر لیست</span>
+  </h3>
+
+</div>
+<!-- end::Header -->
+<!-- begin::Body -->
+<div class="card-body py-3">
+  <!-- begin::Table container -->
+  <div class="table-responsive">
+    <!-- begin::Table -->
+    <table class="table align-middle gs-0 gy-5">
+      <!-- begin::Table head -->
+      <thead>
+      <tr>
+        <th class="p-0 w-50px"></th>
+        <th class="p-0 min-w-200px"></th>
+        <th class="p-0 min-w-100px"></th>
+        <th class="p-0 min-w-40px"></th>
+      </tr>
+      </thead>
+      <!-- end::Table head -->
+      <!-- begin::Table body -->
+      <tbody>
+      <tr *ngFor="let item of progressChart(activities)">
+        <th>
+          <div class="symbol symbol-50px me-2">
+              <span class="symbol-label">
+                <img
+                  src="../../../../../../assets/media/misc/list.png"
+                  class="h-50 align-self-center"
+                  alt=""
+                />
+              </span>
+          </div>
+        </th>
+        <td>
+          <a
+            href="#"
+            class="text-gray-900 fw-bolder text-hover-primary mb-1 fs-6"
+          >
+            {{ item.listName }}
+          </a>
+          <span class="text-muted fw-bold d-block fs-7">
+              {{ item.completed === 0 ? 'هیچ یکانه ای انجام نشده!' : item.completed + ' یکانه از کل ' + item.total + ' انجام شده' }}
+          </span>
+        </td>
+        <td>
+          <div class="d-flex flex-column w-100 me-2">
+            <div class="d-flex flex-stack mb-2">
+              <span class="text-muted me-2 fs-7 fw-bold">{{ item.percent }}%</span>
+            </div>
+            <div class="progress h-6px w-100">
+              <div
+                class="progress-bar bg-primary"
+                role="progressbar"
+                [style.width]="item.percent + '%'"
+              ></div>
+            </div>
+          </div>
+        </td>
+      </tr>
+      </tbody>
+      <!-- end::Table body -->
+    </table>
+    <!-- end::Table -->
+  </div>
+  <!-- end::Table container -->
+</div>
